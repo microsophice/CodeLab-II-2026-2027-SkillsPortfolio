@@ -1,312 +1,281 @@
 from tkinter import *
 from tkinter import messagebox
-import random
+from PIL import Image, ImageTk
+import os, random
 
 # ----------------------------
-#       QUIZ VARIABLES
+#         FILE PATHS
 # ----------------------------
-# These variables are used to keep track of the progress, score, attempts, and selected difficulty level of the quiz.
-score = 0
-question_count = 0
-correct_answer = 0
-attempt = 1
-difficulty = "easy"
+background_path_1 = os.path.join(os.path.dirname(__file__),
+                               "Images",
+                               "MQ-Background-V1.png"
+)
+
+background_path_2 = os.path.join(os.path.dirname(__file__),
+                                 "Images",
+                                 "MQ-Background-V2.png"
+)
+
+button_path = os.path.join(os.path.dirname(__file__),
+                              "Images",
+                              "MQ-Menu-Button.png"
+)
+
+mechanics_math_path = os.path.join(os.path.dirname(__file__),
+                              "Images",
+                              "MQ-Mechanics-Math.png"
+)
+
+mechanics_coin_path = os.path.join(os.path.dirname(__file__),
+                              "Images",
+                              "MQ-Mechanics-Coin.png"
+)
+
+mechanics_tree_path = os.path.join(os.path.dirname(__file__),
+                              "Images",
+                              "MQ-Mechanics-Tree.png"
+)
+
+next_button_path = os.path.join(os.path.dirname(__file__),
+                              "Images",
+                              "MQ-Next-Button.png"
+)
+
+back_button_path = os.path.join(os.path.dirname(__file__),
+                              "Images",
+                              "MQ-Back-Button.png"
+)
 
 # ----------------------------
-#          FUNCTIONS
+#       FRAME FUNCTIONS
 # ----------------------------
-# These functions are used to control the flow of the quiz, generate questions, check answers, and display results.
-def switch_to_frame(frame):
+def switch_to_frame(frame, page_name):
+    global current_page
+    current_page = page_name
     frame.tkraise()
 
-# This switches between the menu frame, quiz frame, and results frame based on the user's progress.
 def display_menu():
-    switch_to_frame(menu_frame)
+    switch_to_frame(menu_frame, "menu")
 
-# This randomly generates a pair of numbers based on the selected difficulty level of the quiz.
-def random_int():
-    if difficulty == "easy":
-        return random.randint(0, 9)
+def display_mechanics():
+    switch_to_frame(mechanics_frame, "mechanics")
 
-    elif difficulty == "moderate":
-        return random.randint(10, 99)
+bg_1 = Image.open(background_path_1)
+bg_1 = bg_1.resize((800, 600), Image.Resampling.LANCZOS)
 
-    else:
-        return random.randint(1000, 9999)
-
-# This randomly selects an operation between addition or subtraction.
-def decide_operation():
-    return random.choice(["+", "-"])
-
-# This randomly generates the next problem, with new number pairs and operations.
-def next_problem():
-    global correct_answer, attempt
-
-    attempt = 1
-
-    num1 = random_int()
-    num2 = random_int()
-
-    operation = decide_operation()
-
-    if operation == "+":
-        correct_answer = num1 + num2
-    else:
-        correct_answer = num1 - num2
-
-    question_label.config(
-        text=f"{num1} {operation} {num2} = ?"
-    )
-
-    answer_entry.delete(0, END)
-
-# This checks the correctness of the answer and the number of attempts, updating the score accordingly.
-def check_answer():
-    global score, question_count, attempt
-
-    try:
-        answer = float(answer_entry.get())
-
-    except ValueError:
-        messagebox.showerror(
-            "Error",
-            "Enter a Valid Number."
-        )
-        return
-
-    if answer == correct_answer:
-
-        if attempt == 1:
-            score += 10
-        else:
-            score += 5
-
-        question_count += 1
-
-        if question_count == 10:
-            display_results()
-        else:
-            next_problem()
-
-    else:
-
-        if attempt == 1:
-            attempt = 2
-
-            messagebox.showinfo(
-                "Wrong Answer",
-                "Try One More Time."
-            )
-
-            answer_entry.delete(0, END)
-
-        else:
-
-            messagebox.showinfo(
-                "Wrong Answer",
-                f"The Correct Answer was {correct_answer}."
-            )
-
-            question_count += 1
-
-            if question_count == 10:
-                display_results()
-            else:
-                next_problem()
-
-# This calculates the score and grade of the user.
-def display_results():
-    global score
-
-    if score >= 90:
-        grade = "A"
-    elif score >= 80:
-        grade = "B"
-    elif score >= 70:
-        grade = "C"
-    elif score >= 60:
-        grade = "D"
-    else:
-        grade = "Fail.\nYou Need More Practice!"
-
-    result_label.config(
-        text=f"Score: {score}\nGrade: {grade}"
-    )
-
-    switch_to_frame(result_frame)
-
-# This starts a new quiz following the selected difficulty level.
-def start_game(level):
-    global difficulty, score, question_count
-
-    difficulty = level
-    score = 0
-    question_count = 0
-
-    switch_to_frame(quiz_frame)
-    next_problem()
-
-# This returns the user to the difficulty selection menu.
-def play_again():
-    display_menu()
+bg_2 = Image.open(background_path_2)
+bg_2 = bg_2.resize((800, 600), Image.Resampling.LANCZOS)
 
 # ----------------------------
 #         MAIN WINDOW
 # ----------------------------
-# The main window contains the title, menu frame, quiz frame, and results frame.
 root = Tk()
 root.title("Exercise 1: Math Quiz")
-root.geometry("500x700")
+root.geometry("800x600")
 root.resizable(False, False)
 
 # ----------------------------
 #         MENU FRAME
 # ----------------------------
-# The menu frame allows the user to choose a difficulty level before starting the quiz.
-menu_frame = Frame(root, bg="white")
-menu_frame.place(x=0, y=0, width=500, height=700)
+menu_frame = Frame(root)
+menu_frame.place(x=0, y=0, width=800, height=600)
 
-menu_heading = Label(
+background_img_1 = ImageTk.PhotoImage(bg_1)
+menu_background = Label(menu_frame, image=background_img_1)
+menu_background.place(x=0, y=0, relwidth=1, relheight=1)
+
+button_img = ImageTk.PhotoImage(Image.open(button_path).resize((210, 46)))
+
+menu_top_heading = Label(
     menu_frame,
-    text="Math Quiz",
-    font=("Roboto", 40),
-    bg="white"
+    text="Embark on the",
+    font=("Hitchcut", 22),
+    bg="#FFF1E1"
 )
-menu_heading.pack(pady=(120, 10))
+menu_top_heading.place(x=284, y=132)
 
-instruction = Label(
+menu_middle_heading = Label(
     menu_frame,
-    text="Want to Test Your Math Skills?\nPick Your Difficulty Level!",
-    font=("Roboto", 16),
-    bg="white"
+    text="Bloom Quest",
+    font=("Hitchcut", 30),
+    bg="#FFF1E1"
 )
-instruction.pack(pady=20)
+menu_middle_heading.place(x=266, y=158)
 
-# This starts a new quiz in the easy difficulty.
-easy_button = Button(
+menu_bottom_heading = Label(
     menu_frame,
-    text="Easy",
-    font=('Arial', 12),
-    width=22,
-    command=lambda: start_game("easy")
+    text="Solve Equations. Plant Trees.",
+    font=("Tallow Sans TC", 18, "bold"),
+    bg="#FFF1E1"
 )
-easy_button.pack(ipady=8, pady=20)
+menu_bottom_heading.place(x=294, y=230)
 
-# This starts a new quiz in the moderate difficulty.
-moderate_button = Button(
+menu_top_heading.tkraise()
+
+menu_play_button = Button(
     menu_frame,
-    text="Moderate",
-    font=('Arial', 12),
-    width=22,
-    command=lambda: start_game("moderate")
+    image=button_img,
+    text="Play",
+    font=("Tallow Sans TC", 16, "bold"),
+    activebackground="#31465B",
+    bg="#31465B",
+    compound="center",
+    borderwidth=0,
+    cursor="hand2",
+    command=display_mechanics
 )
-moderate_button.pack(ipady=8, pady=20)
+menu_play_button.place(x=292, y=350, width=210, height=46,)
 
-# This starts a new quiz in the advanced difficulty.
-advanced_button = Button(
+menu_quit_button = Button(
     menu_frame,
-    text="Advanced",
-    font=('Arial', 12),
-    width=22,
-    command=lambda: start_game("advanced")
-)
-advanced_button.pack(ipady=8, pady=20)
-
-# ----------------------------
-#         QUIZ FRAME
-# ----------------------------
-# The quiz frame shows the math questions and allows the user to submit their answers.
-quiz_frame = Frame(root, bg="lightblue")
-quiz_frame.place(x=0, y=0, width=500, height=700)
-
-quiz_heading = Label(
-    quiz_frame,
-    text="Math Quiz",
-    font=("Roboto", 40),
-    bg="lightblue"
-)
-quiz_heading.pack(pady=(140, 10))
-
-# This shows the current math question.
-question_label = Label(
-    quiz_frame,
-    text="Question",
-    font=("Roboto", 20),
-    bg="lightblue"
-)
-question_label.pack(pady=30)
-
-# This allows the user to enter their answer.
-answer_entry = Entry(
-    quiz_frame,
-    font=("Roboto", 20)
-)
-answer_entry.pack(pady=10)
-
-# This submits the answer for checking.
-submit_button = Button(
-    quiz_frame,
-    text="Submit Answer",
-    font=('Arial', 12),
-    width=18,
-    command=check_answer
-)
-submit_button.pack(pady=(30, 10))
-
-# This brings the user back to the menu.
-back_button = Button(
-    quiz_frame,
-    text="Back to Menu",
-    font=('Arial', 12),
-    width=18,
-    command=display_menu
-)
-back_button.pack(pady=10)
-
-# ----------------------------
-#        RESULTS FRAME
-# ----------------------------
-# The results frame shows the score and grade, before giving the user the choice to play again or exit.
-result_frame = Frame(root, bg="lightgreen")
-result_frame.place(x=0, y=0, width=500, height=700)
-
-results_heading = Label(
-    result_frame,
-    text="Math Quiz",
-    font=("Roboto", 40),
-    bg="lightgreen"
-)
-results_heading.pack(pady=(140, 10))
-
-# This shows the user's score and grade.
-result_label = Label(
-    result_frame,
-    text="",
-    font=("Roboto", 20),
-    bg="lightgreen"
-)
-result_label.pack(pady=50)
-
-# This returns the user to the menu frame upon clicking.
-replay_button = Button(
-    result_frame,
-    text="Play Again",
-    font=('Arial', 12),
-    width=22,
-    command=play_again
-)
-replay_button.pack(ipady=8, pady=10)
-
-# This closes the application upon clicking.
-quit_button = Button(
-    result_frame,
+    image=button_img,
     text="Quit",
-    font=('Arial', 12),
-    width=22,
+    font=("Tallow Sans TC", 16, "bold"),
+    activebackground="#80B159",
+    bg="#80B159",
+    compound="center",
+    borderwidth=0,
+    cursor="hand2",
     command=root.destroy
 )
-quit_button.pack(ipady=8, pady=10)
+menu_quit_button.place(x=292, y=420, width=210, height=46,)
 
-# This shows the menu frame when the application starts.
+# ----------------------------
+#       MECHANICS FRAME
+# ----------------------------
+mechanics_frame = Frame(root)
+mechanics_frame.place(x=0, y=0, width=800, height=600)
+
+background_img_2 = ImageTk.PhotoImage(bg_2)
+mechanics_background = Label(mechanics_frame, image=background_img_2)
+mechanics_background.place(x=0, y=0, relwidth=1, relheight=1)
+
+mechanics_top_heading = Label(
+    mechanics_frame,
+    text="Quest",
+    font=("Hitchcut", 48),
+    bg="#FFF1E1"
+)
+mechanics_top_heading.place(x=106, y=106)
+
+mechanics_bottom_heading = Label(
+    mechanics_frame,
+    text="Mechanics",
+    font=("Hitchcut", 30),
+    bg="#FFF1E1"
+)
+mechanics_bottom_heading.place(x=96, y=172)
+
+mechanics_explanation = Label(
+    mechanics_frame,
+    text=("The goal of this quest is to grow a tree by solving math questions. \nYou will be given the option "
+          "to pick your difficulty level, math\n operations, settings such as timers and hints, and your chosen tree. "
+          "\nThe quiz contains 10 questions. Correct answers reward you with \ncoins that are spent on items that nurture "
+          "your tree from a small \nsapling into a thriving plant!"),
+    font=("Tallow Sans TC", 12, "bold"),
+    bg="#FFF1E1",
+    justify="left"
+)
+mechanics_explanation.place(x=370, y=110)
+
+math_img = ImageTk.PhotoImage(
+    Image.open(mechanics_math_path).resize((220, 260))
+)
+
+coin_img = ImageTk.PhotoImage(
+    Image.open(mechanics_coin_path).resize((220, 260))
+)
+
+tree_img = ImageTk.PhotoImage(
+    Image.open(mechanics_tree_path).resize((220, 260))
+)
+
+mechanics_math = Label(
+    mechanics_frame,
+    image=math_img,
+    bg="#85BB59",
+    borderwidth=0
+)
+mechanics_math.place(x=54, y=280)
+
+mechanics_math_text = Label(
+    mechanics_frame,
+    text="Solve Math",
+    font=("Tallow Sans TC", 18, "bold"),
+    bg="#FFF1E1"
+)
+mechanics_math_text.place(x=120, y=480)
+
+mechanics_coin = Label(
+    mechanics_frame,
+    image=coin_img,
+    bg="#85BB59",
+    borderwidth=0
+)
+mechanics_coin.place(x=290, y=280)
+
+mechanics_coin_text = Label(
+    mechanics_frame,
+    text="Earn Coin",
+    font=("Tallow Sans TC", 18, "bold"),
+    bg="#FFF1E1"
+)
+mechanics_coin_text.place(x=366, y=480)
+
+mechanics_tree = Label(
+    mechanics_frame,
+    image=tree_img,
+    bg="#85BB59",
+    borderwidth=0
+)
+mechanics_tree.place( x=526, y=280)
+
+mechanics_tree_text = Label(
+    mechanics_frame,
+    text="Earn Coin",
+    font=("Tallow Sans TC", 18, "bold"),
+    bg="#FFF1E1"
+)
+mechanics_tree_text.place(x=602, y=480)
+
+next_button_img = ImageTk.PhotoImage(
+    Image.open(next_button_path).resize((50, 36))
+)
+
+back_button_img = ImageTk.PhotoImage(
+    Image.open(back_button_path).resize((50, 36))
+)
+
+mechanics_next_button = Button(
+    mechanics_frame,
+    image=next_button_img,
+    activebackground="#6CA4B5",
+    bg="#6CA4B5",
+    compound="center",
+    borderwidth=0,
+    cursor="hand2"
+)
+mechanics_next_button.place(x=694, y=40)
+
+mechanics_back_button = Button(
+    mechanics_frame,
+    image=back_button_img,
+    activebackground="#85BB59",
+    bg="#85BB59",
+    compound="center",
+    borderwidth=0,
+    cursor="hand2",
+    command=display_menu
+)
+mechanics_back_button.place(x=54, y=40)
+
+# ----------------------------
+#      DIFFICULTY FRAME
+# ----------------------------
+difficulty_frame = Frame(root)
+difficulty_frame.place(x=0, y=0, width=800, height=600)
+
+
+
 display_menu()
 root.mainloop()
