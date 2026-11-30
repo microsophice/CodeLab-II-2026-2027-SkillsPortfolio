@@ -1,5 +1,6 @@
 from tkinter import *
 from tkinter import messagebox, simpledialog
+from tkinter.ttk import Style, Treeview
 import json
 import os
 import random
@@ -398,3 +399,428 @@ class StudentFormDialog(Toplevel):
         }
         self.destroy()
 
+# ----------------------------
+#      MAIN APPLICATION
+# ----------------------------
+class StudentManagerApp(Tk):
+    def __init__(self):
+        super().__init__()
+        self.title(f"{app_title}")
+        self.geometry("1000x600")
+        self.resizable(False, False)
+        self.configure(bg=color_background)
+
+        self.data = load_data()
+        self.current_class = None
+        self.students = []
+        self.failed_attempts = 0
+
+        self.setup_widget_styles()
+        self.container = Frame(self, bg=color_background)
+        self.container.pack(fill="both", expand=True)
+        self.show_login_screen()
+
+    def setup_widget_styles(self):
+        style = Style(self)
+        style.theme_use("clam")
+        style.configure(
+            "Treeview",
+            rowheight=28,
+            font=("Helvetica", 10),
+            background=color_card,
+            fieldbackground=color_card,
+        )
+        style.configure(
+            "Treeview.Heading",
+            font=("Helvetica", 10, "bold"),
+            background=color_primary,
+            foreground="white",
+        )
+        style.map(
+            "Treeview",
+            background=[("selected", "#e6d8ee")],
+            foreground=[("selected", "#000000")],
+        )
+        style.configure("TCombobox", padding=4)
+
+    def clear_screen(self):
+        for widget in self.container.winfo_children():
+            widget.destroy()
+
+    def build_top_header(self, subtitle, back_command=None):
+        header = Frame(
+            self.container,
+            bg=color_primary,
+            height=64,
+        )
+        header.pack(fill="x")
+        header.pack_propagate(False)
+
+        if back_command:
+            back_button = Button(
+                header,
+                text="<- Back to Classes",
+                bg=color_primary_hover,
+                fg="white",
+                activebackground=color_accent,
+                activeforeground="white",
+                font=("Helvetica", 9, "bold"),
+                relief="flat",
+                cursor="hand2",
+                padx=12,
+                pady=6,
+                command=back_command,
+            )
+            back_button.pack(side="left", padx=(16, 8))
+
+        header_label = Label(
+            header,
+            text=f"{university_name}  |  {subtitle}",
+            font=("Georgia", 15, "bold"),
+            fg="white",
+            bg=color_primary,
+        )
+        header_label.pack(side="left", padx=12)
+
+        logout_button = Button(
+            header,
+            text="Log Out",
+            bg=color_danger,
+            fg="white",
+            activebackground=color_danger,
+            activeforeground="white",
+            font=("Helvetica", 9, "bold"),
+            relief="flat",
+            cursor="hand2",
+            padx=14,
+            pady=6,
+            command=self.show_login_screen,
+        )
+        logout_button.pack(side="right", padx=16)
+
+    # ----------------------------
+    #        LOGIN SCREEN
+    # ----------------------------
+    def show_login_screen(self):
+        self.clear_screen()
+        self.failed_attempts = 0
+
+        login_card = Frame(
+            self.container,
+            bg=color_card,
+            padx=45,
+            pady=40,
+            highlightbackground="#d5d0c3",
+            highlightthickness=2,
+        )
+        login_card.place(relx=0.5, rely=0.5, anchor="center")
+
+        school_label = Label(
+            login_card,
+            text=university_name.upper(),
+            font=("Georgia", 26, "bold"),
+            fg=color_primary,
+            bg=color_card,
+        )
+        school_label.pack()
+
+        portal_label = Label(
+            login_card,
+            text=f"{app_title} - Instructor Login",
+            font=("Helvetica", 12),
+            fg=color_muted,
+            bg=color_card,
+        )
+        portal_label.pack(pady=(2, 22))
+
+        username_label = Label(
+            login_card,
+            text="Instructor Username",
+            font=("Helvetica", 10, "bold"),
+            fg=color_text,
+            bg=color_card,
+        )
+        username_label.pack(anchor="w")
+
+        self.username_entry = Entry(login_card, width=34, font=("Helvetica", 11))
+        self.username_entry.pack(pady=(4, 14), ipady=3)
+
+        password_label = Label(
+            login_card,
+            text="Password",
+            font=("Helvetica", 10, "bold"),
+            fg=color_text,
+            bg=color_card,
+        )
+        password_label.pack(anchor="w")
+
+        self.password_entry = Entry(login_card, width=34, font=("Helvetica", 11), show="*")
+        self.password_entry.pack(pady=(4, 10), ipady=3)
+
+        self.login_message = Label(
+            login_card,
+            text="",
+            font=("Helvetica", 9, "bold"),
+            fg=color_error,
+            bg=color_card,
+            wraplength=300,
+        )
+        self.login_message.pack(pady=(4, 8))
+
+        self.login_button = Button(
+            login_card,
+            text="Sign In",
+            bg=color_primary,
+            fg="white",
+            activebackground=color_primary_hover,
+            activeforeground="white",
+            font=("Helvetica", 11, "bold"),
+            relief="flat",
+            cursor="hand2",
+            width=28,
+            pady=8,
+            command=self.check_login_details,
+        )
+        self.login_button.pack(pady=(6, 12))
+
+        hint_label = Label(
+            login_card,
+            text=f"Demo Login: {instructor_username} / {instructor_password}",
+            font=("Helvetica", 8),
+            fg="#999999",
+            bg=color_card,
+        )
+        hint_label.pack()
+
+        self.password_entry.bind("<Return>", lambda event: self.check_login_details())
+        self.username_entry.focus()
+
+    def check_login_details(self):
+        username = self.username_entry.get().strip()
+        password = self.password_entry.get()
+
+        if not username or not password:
+            self.login_message.config(text="Please enter both your username and password.")
+            return
+
+        if username == instructor_username and password == instructor_password:
+            self.show_classes_screen()
+            return
+
+        self.failed_attempts += 1
+        attempts_left = max_login_attempts - self.failed_attempts
+        self.password_entry.delete(0, "end")
+
+        if attempts_left <= 0:
+            self.start_security_lockout(lockout_seconds)
+        else:
+            self.login_message.config(
+                text=f"Incorrect username or password. {attempts_left} attempt(s) left."
+            )
+
+    def start_security_lockout(self, seconds_left):
+        if seconds_left > 0:
+            self.login_message.config(
+                text=f"Too many failed attempts. Try again in {seconds_left}s."
+            )
+            for widget in (self.username_entry, self.password_entry, self.login_button):
+                widget.config(state="disabled")
+            self.after(1000, lambda: self.start_security_lockout(seconds_left - 1))
+        else:
+            self.failed_attempts = 0
+            for widget in (self.username_entry, self.password_entry, self.login_button):
+                widget.config(state="normal")
+            self.login_message.config(text="Lockout finished. You may try again.")
+
+    # ----------------------------
+    #       CLASSES SCREEN
+    # ----------------------------
+    def show_classes_screen(self):
+        self.clear_screen()
+        self.build_top_header("Instructor Classes", back_command=None)
+
+        body = Frame(
+            self.container,
+            bg=color_background,
+            padx=28,
+            pady=22,
+        )
+        body.pack(fill="both", expand=True)
+
+        heading_label = Label(
+            body,
+            text="Classes You Handle",
+            font=("Georgia", 18, "bold"),
+            fg=color_primary,
+            bg=color_background,
+        )
+        heading_label.pack(anchor="w")
+
+        helper_label = Label(
+            body,
+            text="Select a class to open its student records, or add, edit, or delete a class.",
+            font=("Helvetica", 10),
+            fg=color_muted,
+            bg=color_background,
+        )
+        helper_label.pack(anchor="w", pady=(2, 14))
+
+        table_card = Frame(
+            body,
+            bg=color_card,
+            padx=2,
+            pady=2,
+            highlightbackground="#d5d0c3",
+            highlightthickness=1,
+        )
+        table_card.pack(fill="both", expand=True)
+
+        self.class_table = Treeview(table_card, columns=("students", "average"), selectmode="browse")
+        self.class_table.heading("#0", text="Class Name")
+        self.class_table.heading("students", text="Students")
+        self.class_table.heading("average", text="Class Average %")
+        self.class_table.column("#0", width=420, anchor="w")
+        self.class_table.column("students", width=160, anchor="center")
+        self.class_table.column("average", width=160, anchor="center")
+        self.class_table.pack(fill="both", expand=True)
+        self.class_table.bind("<Double-1>", lambda event: self.open_selected_class())
+
+        button_bar = Frame(body, bg=color_background)
+        button_bar.pack(fill="x", pady=(16, 0))
+
+        open_class_button = Button(
+            button_bar,
+            text="Open Class",
+            bg=color_primary,
+            fg="white",
+            activebackground=color_primary_hover,
+            activeforeground="white",
+            font=("Helvetica", 10, "bold"),
+            relief="flat",
+            cursor="hand2",
+            padx=16,
+            pady=8,
+            command=self.open_selected_class,
+        )
+        open_class_button.pack(side="left", padx=(0, 8))
+
+        add_class_button = Button(
+            button_bar,
+            text="+ Add Class",
+            bg=color_accent,
+            fg="white",
+            activebackground=color_primary_hover,
+            activeforeground="white",
+            font=("Helvetica", 10, "bold"),
+            relief="flat",
+            cursor="hand2",
+            padx=16,
+            pady=8,
+            command=self.add_new_class,
+        )
+        add_class_button.pack(side="left", padx=(0, 8))
+
+        edit_class_button = Button(
+            button_bar,
+            text="Edit Class",
+            bg="#5d4970",
+            fg="white",
+            activebackground=color_primary_hover,
+            activeforeground="white",
+            font=("Helvetica", 10, "bold"),
+            relief="flat",
+            cursor="hand2",
+            padx=16,
+            pady=8,
+            command=self.edit_selected_class,
+        )
+        edit_class_button.pack(side="left", padx=(0, 8))
+
+        delete_class_button = Button(
+            button_bar,
+            text="Delete Class",
+            bg=color_danger,
+            fg="white",
+            activebackground=color_danger,
+            activeforeground="white",
+            font=("Helvetica", 10, "bold"),
+            relief="flat",
+            cursor="hand2",
+            padx=16,
+            pady=8,
+            command=self.delete_selected_class,
+        )
+        delete_class_button.pack(side="right")
+
+        self.refresh_class_table()
+
+    def refresh_class_table(self):
+        self.class_table.delete(*self.class_table.get_children())
+        for class_name, students in self.data["Classes"].items():
+            self.class_table.insert(
+                "",
+                "end",
+                iid=class_name,
+                text=f"  {class_name}",
+                values=(len(students), f"{calculate_class_average(students):.1f}%"),
+            )
+
+    def add_new_class(self):
+        name = simpledialog.askstring("Add Class", "Enter class name:", parent=self)
+        if name is None:
+            return
+        name = name.strip()
+        if not name:
+            messagebox.showerror("Invalid Name", "Class name cannot be empty.")
+        elif name in self.data["Classes"]:
+            messagebox.showerror("Duplicate Class", "A class with that name already exists.")
+        else:
+            self.data["Classes"][name] = []
+            save_data(self.data)
+            self.refresh_class_table()
+
+    def edit_selected_class(self):
+        selection = self.class_table.selection()
+        if not selection:
+            messagebox.showinfo("Select Class", "Select a class to edit first.")
+            return
+
+        old_name = selection[0]
+        new_name = simpledialog.askstring(
+            "Edit Class",
+            f"Enter a new name for '{old_name}':",
+            initialvalue=old_name,
+            parent=self,
+        )
+        if new_name is None:
+            return
+        new_name = new_name.strip()
+        if not new_name:
+            messagebox.showerror("Invalid Name", "Class name cannot be empty.")
+        elif new_name != old_name and new_name in self.data["Classes"]:
+            messagebox.showerror("Duplicate Class", "Another class already uses that name.")
+        elif new_name != old_name:
+            self.data["Classes"][new_name] = self.data["Classes"].pop(old_name)
+            save_data(self.data)
+            self.refresh_class_table()
+
+    def delete_selected_class(self):
+        selection = self.class_table.selection()
+        if not selection:
+            messagebox.showinfo("Select Class", "Select a class to delete first.")
+            return
+        class_name = selection[0]
+        if messagebox.askyesno("Delete Class", f"Delete '{class_name}' and all of its students?"):
+            del self.data["Classes"][class_name]
+            save_data(self.data)
+            self.refresh_class_table()
+
+    def open_selected_class(self):
+        selection = self.class_table.selection()
+        if not selection:
+            messagebox.showinfo("Select Class", "Select a class to open first.")
+            return
+        self.current_class = selection[0]
+        self.students = self.data["Classes"][self.current_class]
+        self.show_student_manager_screen()
+        
