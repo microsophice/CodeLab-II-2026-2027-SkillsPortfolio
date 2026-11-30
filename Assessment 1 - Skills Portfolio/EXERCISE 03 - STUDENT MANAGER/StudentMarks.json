@@ -65,7 +65,7 @@
     {
         "Student_ID": 9384,
         "Student_Name": "Gareth Southgate",
-        "Attendance": 0.40,
+        "Attendance": 0.47,
         "Coursework_Mark_1": 5,
         "Coursework_Mark_2": 6,
         "Coursework_Mark_3": 8,
@@ -74,7 +74,7 @@
     {
         "Student_ID": 8327,
         "Student_Name": "Alan Snearer",
-        "Attendance": 0.100,
+        "Attendance": 0.99,
         "Coursework_Mark_1": 20,
         "Coursework_Mark_2": 20,
         "Coursework_Mark_3": 20,
