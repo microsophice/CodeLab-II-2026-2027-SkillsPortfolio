@@ -1,0 +1,214 @@
+{
+    "Joke List": [
+        {
+            "Joke": "Why did the chicken cross the road?",
+            "Punchline": "To get to the other side.",
+            "Genre": "Classic & Silly"
+        },
+        {
+            "Joke": "What happens if you boil a clown?",
+            "Punchline": "You get a laughing stock.",
+            "Genre": "Classic & Silly"
+        },
+        {
+            "Joke": "Why did the car get a flat tire?",
+            "Punchline": "Because there was a fork in the road!",
+            "Genre": "Puns & Wordplay"
+        },
+        {
+            "Joke": "How did the hipster burn his mouth?",
+            "Punchline": "He ate his pizza before it was cool.",
+            "Genre": "Classic & Silly"
+        },
+        {
+            "Joke": "What did the janitor say when he jumped out of the closet?",
+            "Punchline": "SUPPLIES!!!!",
+            "Genre": "Classic & Silly"
+        },
+        {
+            "Joke": "Have you heard about the band 1023MB?",
+            "Punchline": "It's probably because they haven't got a gig yet…",
+            "Genre": "Science & Tech"
+        },
+        {
+            "Joke": "Why does the golfer wear two pants?",
+            "Punchline": "Because he's afraid he might get a \"Hole-in-one.\"",
+            "Genre": "Puns & Wordplay"
+        },
+        {
+            "Joke": "Why should you wear glasses to maths class?",
+            "Punchline": "Because it helps with division.",
+            "Genre": "Science & Tech"
+        },
+        {
+            "Joke": "Why does it take pirates so long to learn the alphabet?",
+            "Punchline": "Because they could spend years at C.",
+            "Genre": "Puns & Wordplay"
+        },
+        {
+            "Joke": "Why did the woman go on the date with the mushroom?",
+            "Punchline": "Because he was a fun-ghi.",
+            "Genre": "Food"
+        },
+        {
+            "Joke": "Why do bananas never get lonely?",
+            "Punchline": "Because they hang out in bunches.",
+            "Genre": "Food"
+        },
+        {
+            "Joke": "What did the buffalo say when his kid went to college?",
+            "Punchline": "Bison.",
+            "Genre": "Animals"
+        },
+        {
+            "Joke": "Why shouldn't you tell secrets in a cornfield?",
+            "Punchline": "Too many ears.",
+            "Genre": "Food"
+        },
+        {
+            "Joke": "What do you call someone who doesn't like carbs?",
+            "Punchline": "Lack-Toast Intolerant.",
+            "Genre": "Food"
+        },
+        {
+            "Joke": "Why did the can crusher quit his job?",
+            "Punchline": "Because it was soda pressing.",
+            "Genre": "Puns & Wordplay"
+        },
+        {
+            "Joke": "Why did the birthday boy wrap himself in paper?",
+            "Punchline": "He wanted to live in the present.",
+            "Genre": "Puns & Wordplay"
+        },
+        {
+            "Joke": "What does a house wear?",
+            "Punchline": "A dress.",
+            "Genre": "Classic & Silly"
+        },
+        {
+            "Joke": "Why couldn't the toilet paper cross the road?",
+            "Punchline": "Because it got stuck in a crack.",
+            "Genre": "Classic & Silly"
+        },
+        {
+            "Joke": "Why didn't the bike want to go anywhere?",
+            "Punchline": "Because it was two-tired!",
+            "Genre": "Puns & Wordplay"
+        },
+        {
+            "Joke": "Want to hear a pizza joke?",
+            "Punchline": "Nahhh, it's too cheesy!",
+            "Genre": "Food"
+        },
+        {
+            "Joke": "Why are chemists great at solving problems?",
+            "Punchline": "Because they have all of the solutions!",
+            "Genre": "Science & Tech"
+        },
+        {
+            "Joke": "Why is it impossible to starve in the desert?",
+            "Punchline": "Because of all the sand which is there!",
+            "Genre": "Food"
+        },
+        {
+            "Joke": "What did the cheese say when it looked in the mirror?",
+            "Punchline": "Halloumi!",
+            "Genre": "Food"
+        },
+        {
+            "Joke": "Why did the developer go broke?",
+            "Punchline": "Because he used up all his cache.",
+            "Genre": "Science & Tech"
+        },
+        {
+            "Joke": "Did you know that ants are the only animals that don't get sick?",
+            "Punchline": "It's true! It's because they have little antibodies.",
+            "Genre": "Animals"
+        },
+        {
+            "Joke": "Why did the donut go to the dentist?",
+            "Punchline": "To get a filling.",
+            "Genre": "Food"
+        },
+        {
+            "Joke": "What do you call a bear with no teeth?",
+            "Punchline": "A gummy bear!",
+            "Genre": "Animals"
+        },
+        {
+            "Joke": "What does a vegan zombie like to eat?",
+            "Punchline": "Graaains.",
+            "Genre": "Classic & Silly"
+        },
+        {
+            "Joke": "What do you call a dinosaur with only one eye?",
+            "Punchline": "Do-you-think-he-saw-us!",
+            "Genre": "Animals"
+        },
+        {
+            "Joke": "Why should you never fall in love with a tennis player?",
+            "Punchline": "Because to them... love means NOTHING!",
+            "Genre": "Puns & Wordplay"
+        },
+        {
+            "Joke": "What did the full glass say to the empty glass?",
+            "Punchline": "You look drunk.",
+            "Genre": "Classic & Silly"
+        },
+        {
+            "Joke": "What's a potato's favorite form of transportation?",
+            "Punchline": "The gravy train.",
+            "Genre": "Food"
+        },
+        {
+            "Joke": "What did one ocean say to the other?",
+            "Punchline": "Nothing, they just waved.",
+            "Genre": "Classic & Silly"
+        },
+        {
+            "Joke": "What did the right eye say to the left eye?",
+            "Punchline": "Honestly, between you and me, something smells.",
+            "Genre": "Classic & Silly"
+        },
+        {
+            "Joke": "What do you call a dog that's been run over by a steamroller?",
+            "Punchline": "Spot!",
+            "Genre": "Animals"
+        },
+        {
+            "Joke": "What's the difference between a hippo and a zippo?",
+            "Punchline": "One's pretty heavy and the other's a little lighter.",
+            "Genre": "Puns & Wordplay"
+        },
+        {
+            "Joke": "Why don't scientists trust atoms?",
+            "Punchline": "They make up everything.",
+            "Genre": "Science & Tech"
+        },
+        {
+            "Joke": "Why do programmers prefer dark mode?",
+            "Punchline": "Because light attracts bugs.",
+            "Genre": "Science & Tech"
+        },
+        {
+            "Joke": "What do you call a fake noodle?",
+            "Punchline": "An impasta.",
+            "Genre": "Food"
+        },
+        {
+            "Joke": "What do you call a sleeping bull?",
+            "Punchline": "A bulldozer.",
+            "Genre": "Animals"
+        },
+        {
+            "Joke": "How do you organize a space party?",
+            "Punchline": "You planet.",
+            "Genre": "Science & Tech"
+        },
+        {
+            "Joke": "Why did the scarecrow win an award?",
+            "Punchline": "Because he was outstanding in his field!",
+            "Genre": "Puns & Wordplay"
+        }
+    ]
+}
