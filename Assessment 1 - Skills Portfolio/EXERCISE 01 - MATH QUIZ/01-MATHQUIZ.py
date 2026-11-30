@@ -89,18 +89,18 @@ button_img = ImageTk.PhotoImage(Image.open(button_path).resize((210, 46)))
 menu_top_heading = Label(
     menu_frame,
     text="Embark on the",
-    font=("Hitchcut", 22),
+    font=("Hitchcut", 26),
     bg="#FFF1E1"
 )
-menu_top_heading.place(x=284, y=132)
+menu_top_heading.place(x=266, y=114)
 
 menu_middle_heading = Label(
     menu_frame,
     text="Bloom Quest",
-    font=("Hitchcut", 30),
+    font=("Hitchcut", 34),
     bg="#FFF1E1"
 )
-menu_middle_heading.place(x=266, y=158)
+menu_middle_heading.place(x=250, y=146)
 
 menu_bottom_heading = Label(
     menu_frame,
@@ -108,7 +108,7 @@ menu_bottom_heading = Label(
     font=("Tallow Sans TC", 18, "bold"),
     bg="#FFF1E1"
 )
-menu_bottom_heading.place(x=294, y=230)
+menu_bottom_heading.place(x=294, y=228)
 
 menu_top_heading.tkraise()
 
@@ -232,7 +232,7 @@ mechanics_tree.place( x=526, y=280)
 
 mechanics_tree_text = Label(
     mechanics_frame,
-    text="Earn Coin",
+    text="Grow Tree",
     font=("Tallow Sans TC", 18, "bold"),
     bg="#FFF1E1"
 )
