@@ -10,124 +10,124 @@ import random
 # These file paths point to the images stored in the IMAGES folder. Keeping the paths
 # together makes it easier to find and update an image if the design changes.
 icon_path = os.path.join(os.path.dirname(__file__),
-                               "IMAGES",
-                               "PlantIcon.ico"
-)
+                         "IMAGES",
+                         "PlantIcon.ico"
+                         )
 
 background_v1_path = os.path.join(os.path.dirname(__file__),
-                               "IMAGES",
-                               "BackgroundV1.png"
-)
+                                  "IMAGES",
+                                  "BackgroundV1.png"
+                                  )
 
 background_v2_path = os.path.join(os.path.dirname(__file__),
-                               "IMAGES",
-                               "BackgroundV2.png"
-)
+                                  "IMAGES",
+                                  "BackgroundV2.png"
+                                  )
 
 background_v3_path = os.path.join(os.path.dirname(__file__),
-                               "IMAGES",
-                               "BackgroundV3.png"
-)
+                                  "IMAGES",
+                                  "BackgroundV3.png"
+                                  )
 
 background_v4_path = os.path.join(os.path.dirname(__file__),
-                               "IMAGES",
-                               "BackgroundV4.png"
-)
+                                  "IMAGES",
+                                  "BackgroundV4.png"
+                                  )
 
 background_v5_path = os.path.join(os.path.dirname(__file__),
-                               "IMAGES",
-                               "BackgroundV5.png"
-)
+                                  "IMAGES",
+                                  "BackgroundV5.png"
+                                  )
 
 button_v1_path = os.path.join(os.path.dirname(__file__),
-                               "IMAGES",
-                               "ButtonV1.png"
-)
+                              "IMAGES",
+                              "ButtonV1.png"
+                              )
 
 next_button_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "NextButton.png"
-)
+                                "IMAGES",
+                                "NextButton.png"
+                                )
 
 back_button_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "BackButton.png"
-)
+                                "IMAGES",
+                                "BackButton.png"
+                                )
 
 mechanics_math_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "MechanicsMath.png"
-)
+                                   "IMAGES",
+                                   "MechanicsMath.png"
+                                   )
 
 mechanics_coin_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "MechanicsCoin.png"
-)
+                                   "IMAGES",
+                                   "MechanicsCoin.png"
+                                   )
 
 mechanics_tree_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "MechanicsTree.png"
-)
+                                   "IMAGES",
+                                   "MechanicsTree.png"
+                                   )
 
 difficulty_button_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "DifficultyButton.png"
-)
+                                      "IMAGES",
+                                      "DifficultyButton.png"
+                                      )
 
 settings_container_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "SettingsContainer.png"
-)
+                                       "IMAGES",
+                                       "SettingsContainer.png"
+                                       )
 
 apple_tree_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "TreeApple.png"
-)
+                               "IMAGES",
+                               "TreeApple.png"
+                               )
 
 avocado_tree_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "TreeAvocado.png"
-)
+                                 "IMAGES",
+                                 "TreeAvocado.png"
+                                 )
 
 orange_tree_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "TreeOrange.png"
-)
+                                "IMAGES",
+                                "TreeOrange.png"
+                                )
 
 status_seed_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "StatusSeed.png"
-)
+                                "IMAGES",
+                                "StatusSeed.png"
+                                )
 
 status_sprout_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "StatusSprout.png"
-)
+                                  "IMAGES",
+                                  "StatusSprout.png"
+                                  )
 
 status_seedling_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "StatusSeedling.png"
-)
+                                    "IMAGES",
+                                    "StatusSeedling.png"
+                                    )
 
 status_sapling_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "StatusSapling.png"
-)
+                                   "IMAGES",
+                                   "StatusSapling.png"
+                                   )
 
 status_tree_path = os.path.join(os.path.dirname(__file__),
-                              "IMAGES",
-                              "StatusTree.png"
-)
+                                "IMAGES",
+                                "StatusTree.png"
+                                )
 
 button_v3_path = os.path.join(os.path.dirname(__file__),
                               "IMAGES",
                               "ButtonV3.png"
-)
+                              )
 
 button_v2_path = os.path.join(os.path.dirname(__file__),
                               "IMAGES",
                               "ButtonV2.png"
-)
+                              )
 
 # ----------------------------
 #       FRAME NAVIGATION
@@ -170,6 +170,553 @@ root.geometry("800x600")
 root.resizable(False, False)
 
 root.iconbitmap(icon_path)
+
+# ----------------------------
+#       GAME VARIABLES
+# ----------------------------
+# These variables store the player's selections, quiz progress, and current question.
+# They are updated as the player moves through the setup screens and answers questions.
+selected_difficulty = None
+selected_tree = None
+current_question = 0
+score = 0
+coins = 0
+correct_answers = 0
+hints_remaining = 0
+time_remaining = 0
+current_answer = 0
+current_operation = ""
+question_active = False
+quiz_paused = False
+timer_job = None
+next_question_job = None
+attempt = 1
+hint_used_on_question = False
+
+# Tkinter variables connect the settings checkboxes to the game's logic.
+addition_var = BooleanVar(value=True)
+subtraction_var = BooleanVar(value=True)
+multiplication_var = BooleanVar(value=True)
+division_var = BooleanVar(value=False)
+timer_var = BooleanVar(value=False)
+hint_var = BooleanVar(value=False)
+
+# Each difficulty uses a different number range when random questions are generated.
+difficulty_ranges = {
+    "Easy": (0, 9),
+    "Moderate": (10, 99),
+    "Advanced": (1000, 9999)
+}
+
+growth_names = ["Seed", "Sprout", "Seedling", "Sapling", "Tree"]
+growth_images = []
+
+
+# ----------------------------
+#       PLAYER SELECTIONS
+# ----------------------------
+# These functions remember the selected difficulty and tree. The selected option is
+# also highlighted so the player can easily identify their current choice.
+def select_difficulty(level):
+    # Saves the chosen difficulty and gives the selected card a clear highlighted border.
+    global selected_difficulty
+    selected_difficulty = level
+
+    for button, button_level in [
+        (easy_button, "Easy"),
+        (moderate_button, "Moderate"),
+        (advanced_button, "Advanced")
+    ]:
+        if button_level == level:
+            button.config(
+                relief="sunken",
+                bd=5,
+                highlightbackground="#244D20",
+                highlightcolor="#244D20"
+            )
+        else:
+            button.config(
+                relief="raised",
+                bd=1,
+                highlightthickness=0
+            )
+
+
+def select_tree(tree_name):
+    # Saves the chosen tree and highlights it so the player can see which one is selected.
+    global selected_tree
+    selected_tree = tree_name
+
+    for button, button_name in [
+        (apple_tree, "Apple"),
+        (avocado_tree, "Avocado"),
+        (orange_tree, "Orange")
+    ]:
+        if button_name == tree_name:
+            button.config(
+                relief="sunken",
+                bd=5,
+                highlightthickness=4,
+                highlightbackground="#244D20",
+                highlightcolor="#244D20"
+            )
+        else:
+            button.config(
+                relief="raised",
+                bd=1,
+                highlightthickness=0
+            )
+
+
+def continue_from_difficulty():
+    # Prevents the player from leaving this screen until a difficulty has been selected.
+    if selected_difficulty is None:
+        messagebox.showwarning(
+            "Choose a Difficulty",
+            "Please select the difficulty level you would like to play before continuing."
+        )
+        return
+
+    display_settings()
+
+
+def confirm_start_quiz():
+    # Checks that a tree has been selected and asks for confirmation before starting.
+    if selected_tree is None:
+        messagebox.showwarning(
+            "Choose a Tree",
+            "Please select the tree you would like to grow before continuing."
+        )
+        return
+
+    operations_list = get_selected_operations()
+    operations_text = ", ".join(operations_list) if operations_list else "None"
+    difficulty_text = selected_difficulty if selected_difficulty else "None"
+    timer_status = f"Enabled ({timer_spinbox.get()}s)" if timer_var.get() else "Off"
+    hint_status = f"Enabled ({hint_spinbox.get()})" if hint_var.get() else "Off"
+
+    answer = messagebox.askyesno(
+        "Start Bloom Quest",
+        f"You have selected the following settings.\n\n"
+        f"Difficulty: {difficulty_text}\n"
+        f"Operations: {operations_text}\n"
+        f"Timer: {timer_status}\n"
+        f"Hints: {hint_status}\n"
+        f"Tree: {selected_tree}\n\n"
+        "Are you ready to start your Math Quiz?"
+    )
+
+    if answer:
+        start_quiz()
+
+
+def leave_quiz():
+    # Confirms that the player wants to leave and lose the progress from this round.
+    answer = messagebox.askyesno(
+        "Leave the Quiz?",
+        "Are you sure you want to leave? Your score and quiz progress will be lost."
+    )
+
+    if answer:
+        cancel_timer()
+        cancel_next_question()
+        display_tree()
+
+
+# ----------------------------
+#     SETTINGS VALIDATION
+# ----------------------------
+# This function gathers the operations selected in Settings. It is used when creating
+# questions and prevents the quiz from starting if the player has not selected an operation.
+def get_selected_operations():
+    operations = []
+
+    if addition_var.get():
+        operations.append("+")
+    if subtraction_var.get():
+        operations.append("-")
+    if multiplication_var.get():
+        operations.append("×")
+    if division_var.get():
+        operations.append("÷")
+
+    return operations
+
+
+# ----------------------------
+#         QUIZ SETUP
+# ----------------------------
+# This function resets the previous round and reads the selected settings before the
+# first question appears. It also sets the number of hints available for the new round.
+def start_quiz():
+    global current_question, score, coins, correct_answers
+    global hints_remaining, quiz_paused, question_active, attempt, hint_used_on_question
+
+    if not get_selected_operations():
+        messagebox.showwarning(
+            "No Operations Selected",
+            "Please select at least one maths operation in Settings."
+        )
+        display_settings()
+        return
+
+    cancel_timer()
+    cancel_next_question()
+    current_question = 0
+    score = 0
+    coins = 0
+    correct_answers = 0
+    quiz_paused = False
+    question_active = False
+    attempt = 1
+    hint_used_on_question = False
+    hints_remaining = int(hint_spinbox.get()) if hint_var.get() else 0
+
+    pause_button.config(text="Pause")
+    update_quiz_status()
+    update_tree_growth()
+    display_quiz()
+    generate_question()
+
+
+# ----------------------------
+#     QUESTION GENERATION
+# ----------------------------
+# This function randomly chooses one of the enabled operations and creates a question
+# using the number range for the selected difficulty. Division questions have whole answers.
+def generate_question():
+    global current_question, current_answer, current_operation
+    global question_active, time_remaining, attempt, hint_used_on_question
+
+    if current_question >= 10:
+        finish_quiz()
+        return
+
+    minimum, maximum = difficulty_ranges[selected_difficulty]
+    current_operation = random.choice(get_selected_operations())
+
+    if current_operation == "÷":
+        # Choosing the divisor and answer first guarantees an exact division question.
+        divisor = random.randint(max(1, minimum), maximum)
+        current_answer = random.randint(max(1, minimum), maximum)
+        first_number = divisor * current_answer
+        second_number = divisor
+    else:
+        first_number = random.randint(minimum, maximum)
+        second_number = random.randint(minimum, maximum)
+
+        if current_operation == "+":
+            current_answer = first_number + second_number
+        elif current_operation == "-":
+            # The numbers are swapped when needed to avoid negative subtraction answers.
+            if second_number > first_number:
+                first_number, second_number = second_number, first_number
+            current_answer = first_number - second_number
+        else:
+            current_answer = first_number * second_number
+
+    current_question += 1
+    attempt = 1
+    hint_used_on_question = False
+    question_counter.config(text=f"Question {current_question} / 10")
+    question_label.config(text=f"{first_number} {current_operation} {second_number} = ?")
+    answer_entry.delete(0, END)
+    feedback_label.config(text="")
+    question_active = True
+
+    # The countdown is restarted for each question only when the timer is enabled.
+    if timer_var.get():
+        time_remaining = int(timer_spinbox.get())
+        update_timer_display()
+        run_timer()
+    else:
+        quiz_time_label.config(text="Time\nOff")
+
+
+# ----------------------------
+#       NEXT QUESTION
+# ----------------------------
+# This helper safely advances to the next question after the feedback delay.
+def advance_to_next_question():
+    global next_question_job
+    next_question_job = None
+
+    if current_page == "quiz":
+        generate_question()
+
+
+# ----------------------------
+#       ANSWER CHECKING
+# ----------------------------
+# This function validates the player's entry and compares it with the correct answer.
+# A correct answer earns 10 points and one coin; an incorrect answer can be tried again.
+def check_answer():
+    # Checks the answer and rewards 10 points on the first attempt or 5 on the second.
+    global score, coins, correct_answers, question_active, attempt, next_question_job
+
+    if not question_active or quiz_paused:
+        return
+
+    entered_answer = answer_entry.get().strip()
+    if not entered_answer:
+        feedback_label.config(text="Please enter an answer.")
+        answer_entry.focus_set()
+        return
+
+    try:
+        player_answer = int(entered_answer)
+    except ValueError:
+        feedback_label.config(text="Please enter a whole number.")
+        answer_entry.delete(0, END)
+        answer_entry.focus_set()
+        return
+
+    if player_answer == current_answer:
+        points_earned = 10 if attempt == 1 else 5
+        if hint_used_on_question:
+            points_earned = min(points_earned, 5)
+        score += points_earned
+        coins += 1
+        correct_answers += 1
+        question_active = False
+        cancel_timer()
+
+        feedback_label.config(
+            text=f"Correct! You earned {points_earned} points and 1 coin."
+        )
+        update_quiz_status()
+        update_tree_growth()
+
+        # A short delay lets the player read the feedback before the next question.
+        next_question_job = root.after(900, advance_to_next_question)
+
+    elif attempt == 1:
+        # The player gets one more chance after their first incorrect answer.
+        attempt = 2
+        feedback_label.config(text="Not quite! Try one more time for 5 points.")
+        answer_entry.delete(0, END)
+        answer_entry.focus_set()
+
+    else:
+        # No points are awarded when both attempts are incorrect.
+        question_active = False
+        cancel_timer()
+        messagebox.showinfo(
+            "Incorrect Answer",
+            f"That was your second attempt. The correct answer was {current_answer}."
+        )
+        next_question_job = root.after(500, advance_to_next_question)
+
+
+# ----------------------------
+#       TIMER FUNCTIONS
+# ----------------------------
+# These functions run the optional countdown. When the timer reaches zero, the answer
+# is revealed and the game automatically moves on to the next question.
+def run_timer():
+    global timer_job
+
+    if question_active and not quiz_paused and timer_var.get():
+        if time_remaining <= 0:
+            time_out()
+        else:
+            timer_job = root.after(1000, count_down)
+
+
+def count_down():
+    global time_remaining, timer_job
+    timer_job = None
+    time_remaining -= 1
+    update_timer_display()
+
+    if time_remaining <= 0:
+        time_out()
+    else:
+        run_timer()
+
+
+def update_timer_display():
+    quiz_time_label.config(text=f"Time\n{time_remaining}")
+
+
+def cancel_timer():
+    global timer_job
+
+    if timer_job is not None:
+        root.after_cancel(timer_job)
+        timer_job = None
+
+
+def cancel_next_question():
+    # Stops a delayed question from appearing after the player has left the quiz.
+    global next_question_job
+
+    if next_question_job is not None:
+        root.after_cancel(next_question_job)
+        next_question_job = None
+
+
+def time_out():
+    # Ends the current question when the timer reaches zero, without awarding points.
+    global question_active, next_question_job
+
+    if not question_active:
+        return
+
+    question_active = False
+    cancel_timer()
+    feedback_label.config(text=f"Time's up! The answer was {current_answer}.")
+    next_question_job = root.after(1200, advance_to_next_question)
+
+
+# ----------------------------
+#       PAUSE AND HINTS
+# ----------------------------
+# This function pauses the current question and stops its timer. Pressing the button
+# again resumes the question and continues the countdown from the remaining time.
+def toggle_pause():
+    global quiz_paused
+
+    if not question_active:
+        return
+
+    quiz_paused = not quiz_paused
+
+    if quiz_paused:
+        cancel_timer()
+        pause_button.config(text="Resume")
+        feedback_label.config(text="Quiz paused.")
+    else:
+        pause_button.config(text="Pause")
+        feedback_label.config(text="")
+        if timer_var.get():
+            run_timer()
+
+
+# This function provides a clue for the current operation and uses one hint from the
+# player's selected hint allowance. It does not reveal the answer directly.
+def give_hint():
+    # Uses one available hint and reveals some answer digits while hiding the rest.
+    global hints_remaining, hint_used_on_question
+
+    if not question_active or quiz_paused:
+        return
+    if not hint_var.get():
+        feedback_label.config(text="Hints are turned off in Settings.")
+        return
+    if hints_remaining <= 0:
+        feedback_label.config(text="You have no hints remaining.")
+        return
+
+    hints_remaining -= 1
+    hint_used_on_question = True
+    answer_text = str(abs(current_answer))
+    digits = list(answer_text)
+
+    # Reveal roughly half of the digits, while keeping at least one digit hidden.
+    reveal_count = max(1, len(digits) // 2)
+    reveal_positions = set(random.sample(range(len(digits)), reveal_count))
+
+    masked_answer = "".join(
+        digit if index in reveal_positions else "?"
+        for index, digit in enumerate(digits)
+    )
+
+    sign = "-" if current_answer < 0 else ""
+    feedback_label.config(
+        text=f"Hint: The answer looks like {sign}({masked_answer}). "
+             f"{hints_remaining} hints left."
+    )
+
+
+# ----------------------------
+#    SCORE AND TREE GROWTH
+# ----------------------------
+# This function refreshes the score, selected tree, and growth-stage labels during play.
+def update_quiz_status():
+    quiz_score_label.config(text=f"Score\n{score}")
+    quiz_fruit_label.config(text=f"Tree\n{selected_tree or 'None'}")
+    quiz_growth_label.config(text=f"Growth\n{growth_names[get_growth_stage()]}")
+
+
+# This function converts the score into one of the five tree stages.
+def get_growth_stage():
+    # The tree changes image at each 20-point milestone.
+    # The five available images are Seed, Sprout, Seedling, Sapling, and Tree.
+    if score >= 80:
+        return 4
+    if score >= 60:
+        return 3
+    if score >= 40:
+        return 2
+    if score >= 20:
+        return 1
+    return 0
+
+
+# This function changes the tree image on both the Quiz and Results screens to match
+# the growth stage reached by the player.
+def update_tree_growth():
+    if not growth_images:
+        return
+
+    stage = get_growth_stage()
+    image = growth_images[stage]
+
+    if "quiz_tree_status" in globals():
+        quiz_tree_status.config(image=image)
+        quiz_tree_status.image = image
+
+    if "results_tree_image" in globals():
+        results_tree_image.config(image=image)
+        results_tree_image.image = image
+
+
+# ----------------------------
+#     RESULTS AND GRADING
+# ----------------------------
+# This function calculates a grade and feedback message from the final score.
+def calculate_grade():
+    if score >= 90:
+        return "A", "Excellent work! Your tree has grown beautifully."
+    if score >= 80:
+        return "B", "Great job! You answered most questions correctly."
+    if score >= 70:
+        return "C", "Good effort! Keep practicing your maths skills."
+    if score >= 60:
+        return "D", "You are making progress. Keep trying!"
+    return "Keep Practicing", "Every attempt helps you learn.!"
+
+
+# This function stops the timer, updates the final score and tree information, and
+# displays the Results screen after the tenth question has been completed.
+def finish_quiz():
+    global question_active, quiz_paused
+
+    question_active = False
+    quiz_paused = False
+    cancel_timer()
+
+    grade, comment = calculate_grade()
+    results_score_label.config(text=f"Score: {score}")
+    results_grade_label.config(text=f"Grade: {grade}")
+    results_comment_label.config(text=f"{comment}\nCoins: {coins}")
+    results_fruit_label.config(text=f"Tree\n{selected_tree or 'None'}")
+    results_growth_label.config(text=f"Growth\n{growth_names[get_growth_stage()]}")
+
+    update_tree_growth()
+    display_results()
+
+
+# ----------------------------
+#       REPLAY
+# ----------------------------
+# This function stops any remaining timer activity and returns the player to the
+# difficulty screen, where they can begin another round.
+def replay_quiz():
+    cancel_timer()
+    display_difficulty()
+
 
 # ----------------------------
 #       IMAGE LOADING
@@ -270,6 +817,8 @@ sapling_img = ImageTk.PhotoImage(
 mature_tree_img = ImageTk.PhotoImage(
     Image.open(status_tree_path).resize((160, 210))
 )
+
+growth_images = [seed_img, sprout_img, seedling_img, sapling_img, mature_tree_img]
 
 button_v3 = ImageTk.PhotoImage(
     Image.open(button_v3_path).resize((80, 46))
@@ -389,7 +938,7 @@ mechanics_explanation = Label(
           "difficulty level, math operations, settings such as timers\n"
           "and hints, and your chosen tree. The quiz contains 10\n"
           "questions. Correct answers reward you with coins that are\n"
-          "spent on items that nurture your tree from a small sapling\n" 
+          "spent on items that nurture your tree from a small sapling\n"
           "into a thriving plant!"),
     font=("Roboto", 9, "bold"),
     bg="#FFF1E1",
@@ -505,11 +1054,9 @@ difficulty_bottom_heading.place(x=266, y=156)
 
 difficulty_top_heading.tkraise()
 
-# These are the difficulty buttons, allowing users to pick from easy, moderate, or advanced, showing
-# the number of digits used in each difficulty level. The descriptions underneath explain the
-# number range that the player can expect when answering questions.
-# The three difficulty cards use the same background image, with separate headings and
-# descriptions to distinguish the Easy, Moderate, and Advanced number ranges.
+# These are the difficulty buttons, allowing users to pick from easy, moderate, or advanced,
+# showing the number of digits used in each difficulty level. The descriptions underneath
+# explain the number range that the player can expect when answering questions.
 easy_button = Button(
     difficulty_frame,
     image=difficulty_button_img,
@@ -517,7 +1064,8 @@ easy_button = Button(
     bg="#85BB59",
     compound="center",
     borderwidth=0,
-    cursor="hand2"
+    cursor="hand2",
+    command=lambda: select_difficulty("Easy")
 )
 easy_button.place(x=54, y=276)
 
@@ -533,7 +1081,7 @@ easy_description = Label(
     difficulty_frame,
     text="These numbers \nare single digits \n(0-9)",
     font=("Tallow Sans TC", 18, "bold"),
-    bg="#FFF1E1"  
+    bg="#FFF1E1"
 )
 easy_description.place(x=104, y=390)
 
@@ -544,7 +1092,8 @@ moderate_button = Button(
     bg="#85BB59",
     compound="center",
     borderwidth=0,
-    cursor="hand2"
+    cursor="hand2",
+    command=lambda: select_difficulty("Moderate")
 )
 moderate_button.place(x=290, y=276)
 
@@ -561,7 +1110,7 @@ moderate_description = Label(
     text="These numbers \nare double digits \n(10-99)",
     font=("Tallow Sans TC", 18, "bold"),
     bg="#FFF1E1"
-)  
+)
 moderate_description.place(x=338, y=390)
 
 advanced_button = Button(
@@ -571,7 +1120,8 @@ advanced_button = Button(
     bg="#85BB59",
     compound="center",
     borderwidth=0,
-    cursor="hand2"
+    cursor="hand2",
+    command=lambda: select_difficulty("Advanced")
 )
 advanced_button.place(x=526, y=276)
 
@@ -588,7 +1138,7 @@ advanced_description = Label(
     text="These numbers \nare four digits \n(1000-9999)",
     font=("Tallow Sans TC", 18, "bold"),
     bg="#FFF1E1"
-)  
+)
 advanced_description.place(x=580, y=390)
 
 difficulty_next_button = Button(
@@ -599,7 +1149,7 @@ difficulty_next_button = Button(
     compound="center",
     borderwidth=0,
     cursor="hand2",
-    command=display_settings
+    command=continue_from_difficulty
 )
 difficulty_next_button.place(x=694, y=36)
 
@@ -648,8 +1198,6 @@ settings_top_heading.tkraise()
 # This container groups the four maths operations available in the quiz: addition,
 # subtraction, multiplication, and division. The player can select the operations they
 # would like to practise.
-# The two containers separate the quiz customisation options into maths operations
-# on the left and optional gameplay features on the right.
 operations_container = Label(
     settings_frame,
     image=settings_container_img,
@@ -672,7 +1220,8 @@ addition_check = Checkbutton(
     font=("Tallow Sans TC", 16, "bold"),
     activebackground="#FFF1E1",
     bg="#FFF1E1",
-    justify="center"
+    justify="center",
+    variable=addition_var
 )
 addition_check.place(x=80, y=390, width=140)
 
@@ -682,7 +1231,8 @@ subtraction_check = Checkbutton(
     font=("Tallow Sans TC", 16, "bold"),
     activebackground="#FFF1E1",
     bg="#FFF1E1",
-    justify="center"
+    justify="center",
+    variable=subtraction_var
 )
 subtraction_check.place(x=80, y=440, width=140)
 
@@ -692,7 +1242,8 @@ multiplication_check = Checkbutton(
     font=("Tallow Sans TC", 16, "bold"),
     activebackground="#FFF1E1",
     bg="#FFF1E1",
-    justify="center"
+    justify="center",
+    variable=multiplication_var
 )
 multiplication_check.place(x=224, y=390, width=140)
 
@@ -702,7 +1253,8 @@ division_check = Checkbutton(
     font=("Tallow Sans TC", 16, "bold"),
     activebackground="#FFF1E1",
     bg="#FFF1E1",
-    justify="center"
+    justify="center",
+    variable=division_var
 )
 division_check.place(x=224, y=440, width=140)
 
@@ -731,7 +1283,8 @@ timer_check = Checkbutton(
     font=("Tallow Sans TC", 16, "bold"),
     activebackground="#FFF1E1",
     bg="#FFF1E1",
-    justify="center"
+    justify="center",
+    variable=timer_var
 )
 timer_check.place(x=440, y=390, width=140)
 
@@ -759,7 +1312,8 @@ hint_check = Checkbutton(
     font=("Tallow Sans TC", 16, "bold"),
     activebackground="#FFF1E1",
     bg="#FFF1E1",
-    justify="center"
+    justify="center",
+    variable=hint_var
 )
 hint_check.place(x=586, y=390, width=140)
 
@@ -780,7 +1334,6 @@ hint_spinbox = Spinbox(
     justify="center"
 )
 hint_spinbox.place(x=606, y=446, width=100)
-
 
 # These navigation buttons let the player continue to choose a tree or return to the
 # difficulty screen to change the selected level.
@@ -813,7 +1366,6 @@ settings_back_button.place(x=54, y=36)
 # ----------------------------
 # This screen presents the three tree types available in the game: apple, avocado, and
 # orange. The player can choose which tree they would like to grow while completing the quiz.
-
 tree_frame = Frame(root)
 tree_frame.place(x=0, y=0, width=800, height=600)
 
@@ -841,8 +1393,6 @@ tree_top_heading.tkraise()
 
 # These tree selection buttons display the available tree images, with a caption underneath
 # each one to identify the tree type. The player can select the tree they want to grow.
-# Each tree option is displayed as a large image button so the player can identify
-# and choose their preferred tree before the quiz starts.
 apple_tree = Button(
     tree_frame,
     image=apple_img,
@@ -850,7 +1400,8 @@ apple_tree = Button(
     bg="#85BB59",
     compound="center",
     borderwidth=0,
-    cursor="hand2"
+    cursor="hand2",
+    command=lambda: select_tree("Apple")
 )
 apple_tree.place(x=54, y=276)
 
@@ -869,7 +1420,8 @@ avocado_tree = Button(
     bg="#85BB59",
     compound="center",
     borderwidth=0,
-    cursor="hand2"
+    cursor="hand2",
+    command=lambda: select_tree("Avocado")
 )
 avocado_tree.place(x=290, y=276)
 
@@ -888,7 +1440,8 @@ orange_tree = Button(
     bg="#85BB59",
     compound="center",
     borderwidth=0,
-    cursor="hand2"
+    cursor="hand2",
+    command=lambda: select_tree("Orange")
 )
 orange_tree.place(x=526, y=276)
 
@@ -910,7 +1463,7 @@ tree_next_button = Button(
     compound="center",
     borderwidth=0,
     cursor="hand2",
-    command=display_quiz
+    command=confirm_start_quiz
 )
 tree_next_button.place(x=694, y=36)
 
@@ -932,7 +1485,6 @@ tree_back_button.place(x=54, y=36)
 # This is the main gameplay screen where the player answers the maths questions. It also
 # displays the current question number, answer entry box, feedback, quiz information, and
 # the selected tree so the player can follow their progress.
-
 quiz_frame = Frame(root)
 quiz_frame.place(x=0, y=0, width=800, height=600)
 
@@ -954,13 +1506,14 @@ question_counter = Label(
     quiz_frame,
     text="Question 1",
     font=("Tallow Sans TC", 28, "bold"),
-    bg="#FFF1E1"
+    bg="#FFF1E1",
+    justify="center"
 )
-question_counter.place(x=486, y=230)
+question_counter.place(x=420, y=230, width=240)
 
 question_label = Label(
     quiz_frame,
-    text="2110 + 9210 = ?",
+    text="2110+9210=?",
     font=("Roboto", 18),
     bg="#FFF1E1",
     justify="center"
@@ -982,14 +1535,12 @@ answer_entry.place(x=400, y=326, width=280)
 feedback_label = Label(
     quiz_frame,
     text="Incorrect! Try Again!",
-    font=("Roboto", 12),
+    font=("Roboto", 10),
     bg="#FFF1E1",
     justify="center"
 )
-feedback_label.place(x=420, y=366, width=240)
+feedback_label.place(x=410, y=366, width=280)
 
-# These labels provide a quick overview of the player's quiz progress. They display the
-# remaining time, current score, selected fruit or tree type, and the tree's current growth stage.
 # The status area groups together the information the player may need to check
 # throughout the quiz, including time, score, tree type, and growth stage.
 quiz_status = Label(
@@ -1050,6 +1601,18 @@ quiz_tree_status.place(x=80, y=260)
 
 # These buttons provide the main quiz controls. The player can pause the game, request
 # a hint if hints are enabled, or submit their answer to be checked.
+quiz_back_button = Button(
+    quiz_frame,
+    image=back_button_img,
+    activebackground="#85BB59",
+    bg="#85BB59",
+    compound="center",
+    borderwidth=0,
+    cursor="hand2",
+    command=leave_quiz
+)
+quiz_back_button.place(x=54, y=36)
+
 pause_button = Button(
     quiz_frame,
     image=button_v3,
@@ -1059,7 +1622,8 @@ pause_button = Button(
     bg="#85BB59",
     compound="center",
     borderwidth=0,
-    cursor="hand2"
+    cursor="hand2",
+    command=toggle_pause
 )
 pause_button.place(x=330, y=456)
 
@@ -1072,7 +1636,8 @@ hint_button = Button(
     bg="#85BB59",
     compound="center",
     borderwidth=0,
-    cursor="hand2"
+    cursor="hand2",
+    command=give_hint
 )
 hint_button.place(x=666, y=456)
 
@@ -1086,7 +1651,7 @@ submit_button = Button(
     compound="center",
     borderwidth=0,
     cursor="hand2",
-    command=display_results
+    command=check_answer
 )
 submit_button.place(x=450, y=456)
 
@@ -1095,7 +1660,6 @@ submit_button.place(x=450, y=456)
 # ----------------------------
 # This screen presents the player's results after the quiz is completed. It displays the
 # final score, grade, feedback message, and the growth stage reached by the chosen tree.
-
 results_frame = Frame(root)
 results_frame.place(x=0, y=0, width=800, height=600)
 
@@ -1140,9 +1704,6 @@ results_comment_label = Label(
 )
 results_comment_label.place(x=378, y=324, width=320, height=60)
 
-
-# These labels show which tree the player selected and the growth stage it reached by
-# the end of the quiz, giving a visual summary of their progress.
 # This section mirrors the tree information from the quiz screen so the player can
 # see the tree type and final growth stage alongside their quiz results.
 results_tree_status_heading = Label(
@@ -1171,16 +1732,6 @@ results_growth_label = Label(
 )
 results_growth_label.place(x=204, y=180, width=50)
 
-tree_status = Label(
-    quiz_frame,
-    image=seed_img,
-    bg="#FFF1E1",
-    justify="center",
-    width=170,
-    height=210
-)
-tree_status.place(x=80, y=260)
-
 results_tree_image = Label(
     results_frame,
     image=seed_img,
@@ -1190,7 +1741,6 @@ results_tree_image = Label(
     height=210
 )
 results_tree_image.place(x=80, y=260)
-
 
 # These buttons allow the player to start another round from the difficulty selection
 # screen or quit Bloom Quest and close the application.
@@ -1204,7 +1754,7 @@ results_replay_button = Button(
     compound="center",
     borderwidth=0,
     cursor="hand2",
-    command=display_difficulty
+    command=replay_quiz
 )
 results_replay_button.place(x=330, y=456)
 
@@ -1222,6 +1772,8 @@ results_quit_button = Button(
 )
 results_quit_button.place(x=570, y=456)
 
-
+# No difficulty or tree is preselected; the player must make both choices.
+update_quiz_status()
+update_tree_growth()
 display_menu()
 root.mainloop()
