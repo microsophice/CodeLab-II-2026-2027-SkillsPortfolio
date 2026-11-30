@@ -14,7 +14,6 @@ data_file = os.path.join(base_dir, "StudentMarks.json")
 # They define the location of the data file, application, university details, class information,
 # instructor credentials, security settings like login attempts and lockout duration, and the max
 # marks available for coursework and exams.
-data_file = "StudentMarks.json"
 university_name = "Ivy University"
 app_title = "Student Manager"
 default_class_name = "Computer Science 101"
