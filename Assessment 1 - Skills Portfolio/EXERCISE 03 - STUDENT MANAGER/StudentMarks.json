@@ -1,0 +1,92 @@
+[
+    {
+        "Student_ID": 1345,
+        "Student_Name": "John Curry",
+        "Attendance": 0.64,
+        "Coursework_Mark_1": 8,
+        "Coursework_Mark_2": 15,
+        "Coursework_Mark_3": 7,
+        "Exam_Mark": 45
+    },
+    {
+        "Student_ID": 2345,
+        "Student_Name": "Sam Sturtivant",
+        "Attendance": 0.81,
+        "Coursework_Mark_1": 14,
+        "Coursework_Mark_2": 15,
+        "Coursework_Mark_3": 14,
+        "Exam_Mark": 77
+    },
+    {
+        "Student_ID": 9876,
+        "Student_Name": "Lee Scott",
+        "Attendance": 0.96,
+        "Coursework_Mark_1": 17,
+        "Coursework_Mark_2": 11,
+        "Coursework_Mark_3": 16,
+        "Exam_Mark": 99
+    },
+    {
+        "Student_ID": 3724,
+        "Student_Name": "Matt Thompson",
+        "Attendance": 0.75,
+        "Coursework_Mark_1": 19,
+        "Coursework_Mark_2": 11,
+        "Coursework_Mark_3": 15,
+        "Exam_Mark": 81
+    },
+    {
+        "Student_ID": 1212,
+        "Student_Name": "Ron Herrema",
+        "Attendance": 0.59,
+        "Coursework_Mark_1": 14,
+        "Coursework_Mark_2": 17,
+        "Coursework_Mark_3": 18,
+        "Exam_Mark": 66
+    },
+    {
+        "Student_ID": 8439,
+        "Student_Name": "Jake Hobbs",
+        "Attendance": 0.43,
+        "Coursework_Mark_1": 10,
+        "Coursework_Mark_2": 11,
+        "Coursework_Mark_3": 10,
+        "Exam_Mark": 43
+    },
+    {
+        "Student_ID": 2344,
+        "Student_Name": "Jo Hyde",
+        "Attendance": 0.72,
+        "Coursework_Mark_1": 6,
+        "Coursework_Mark_2": 15,
+        "Coursework_Mark_3": 10,
+        "Exam_Mark": 55
+    },
+    {
+        "Student_ID": 9384,
+        "Student_Name": "Gareth Southgate",
+        "Attendance": 0.40,
+        "Coursework_Mark_1": 5,
+        "Coursework_Mark_2": 6,
+        "Coursework_Mark_3": 8,
+        "Exam_Mark": 33
+    },
+    {
+        "Student_ID": 8327,
+        "Student_Name": "Alan Snearer",
+        "Attendance": 0.100,
+        "Coursework_Mark_1": 20,
+        "Coursework_Mark_2": 20,
+        "Coursework_Mark_3": 20,
+        "Exam_Mark": 100
+    },
+    {
+        "Student_ID": 2983,
+        "Student_Name": "Les Ferdinand",
+        "Attendance": 0.91,
+        "Coursework_Mark_1": 15,
+        "Coursework_Mark_2": 17,
+        "Coursework_Mark_3": 18,
+        "Exam_Mark": 92
+    }
+]
