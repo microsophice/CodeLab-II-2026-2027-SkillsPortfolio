@@ -6,6 +6,7 @@ import json, os
 # This constraint builds the full path to StudentMarks.json inside the same folder as this script.
 base_dir = os.path.dirname(os.path.abspath(__file__))
 data_file = os.path.join(base_dir, "StudentMarks.json")
+icon_path = os.path.join(base_dir, "BookIcon.ico")
 
 # ----------------------------
 #       APP CONSTRAINTS
@@ -171,6 +172,7 @@ class StudentFormDialog(Toplevel):
         self.title("Update Student Details" if student else "Add New Student")
         self.configure(bg=color_background)
         self.resizable(False, False)
+        self.iconbitmap(icon_path)
         self.transient(parent)
         self.grab_set()
 
@@ -451,6 +453,7 @@ class StudentManagerApp(Tk):
         self.geometry("1000x600")
         self.resizable(False, False)
         self.configure(bg=color_background)
+        self.iconbitmap(icon_path)
 
         self.data = load_data()
         self.current_class = None
@@ -1281,6 +1284,7 @@ class StudentManagerApp(Tk):
         profile.configure(bg=color_background)
         profile.resizable(False, False)
         profile.transient(self)
+        profile.iconbitmap(icon_path)
 
         percentage = calculate_overall_percentage(student)
         grade = get_letter_grade(percentage)
